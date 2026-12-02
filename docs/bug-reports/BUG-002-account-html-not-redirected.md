@@ -4,10 +4,10 @@
 |---|---|
 | Severity | **Minor**: no visitor is blocked; the cost is a duplicate address and an inconsistent rule |
 | Priority | Low |
-| Status | Open |
+| Status | **Fixed** on 2 December 2026, the day it was reported |
 | Found | 2 December 2026, while extending the redirect check `NAV-05` from two old addresses to all of them |
 | Environment | Production. curl 8.7, Google Chrome 158 |
-| Regression test | `NAV-12` in [`tests/navigation.spec.ts`](../../tests/navigation.spec.ts), marked as an expected failure until fixed |
+| Regression test | `NAV-12` in [`tests/navigation.spec.ts`](../../tests/navigation.spec.ts). It was marked as an expected failure while the bug was open and has passed without the marker since the fix |
 
 ## Summary
 
@@ -26,7 +26,7 @@ two addresses.
 
 Every old `.html` address answers `301` with the clean address as its target.
 
-## Actual result
+## Actual result (as found)
 
 | Address | Status | Redirects to |
 |---|---|---|
@@ -62,3 +62,28 @@ cannot miss a page again.
 
 Remove the `test.fail` marker from `NAV-12`, and move `/account.html` into the list that
 `NAV-05` checks.
+
+## Resolution
+
+Fixed on 2 December 2026. The site's redirect rules got the missing address:
+`/account.html` now answers with a permanent redirect to `/account`, and a query string
+is carried over.
+
+```text
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" https://jeannearte.be/account.html
+301 https://jeannearte.be/account
+
+$ curl -s -o /dev/null -w "%{http_code} %{redirect_url}\n" "https://jeannearte.be/account.html?lang=ru"
+301 https://jeannearte.be/account?lang=ru
+```
+
+Checked after the change, because the fix must not catch the pages that are served from
+the same file: `/account` and `/booking` still answer `200`.
+
+The rule was tried on a local copy of the server before it went live. The generic rule
+suggested above was not adopted: two files of the site have no clean address of the same
+name, and a generic rule would send them to addresses that do not exist. The list in
+`NAV-05` is the guard against a forgotten page instead.
+
+In the suite: the `test.fail` marker of `NAV-12` is removed and the test stays as the
+regression check for this bug; `/account.html` is also in the list `NAV-05` checks.

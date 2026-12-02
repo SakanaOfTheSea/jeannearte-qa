@@ -68,6 +68,7 @@ test.describe('Navigation', () => {
       { from: '/massage.html', to: '/massage' },
       { from: '/blog.html', to: '/blog' },
       { from: '/bon-cadeau.html', to: '/bon-cadeau' },
+      { from: '/account.html', to: '/account' },
     ];
     for (const { from, to } of moved) {
       const response = await politeGet(request, from, { maxRedirects: 0 });
@@ -149,10 +150,15 @@ test.describe('Navigation: known defects', () => {
     expect(secure.status()).toBe(200);
     expect(new URL(secure.url()).hostname, 'www redirects to the main address').toBe('jeannearte.be');
   });
+});
 
+/**
+ * Defects that were fixed. The marker is gone and the test stays under its own number,
+ * so the bug cannot come back unnoticed, and the report says which bug came back.
+ */
+test.describe('Navigation: fixed defects', () => {
+  // BUG-002, fixed on 2 December 2026. The address is also in the list NAV-05 checks.
   test('NAV-12 /account.html redirects to /account like every other old address', async ({ request }) => {
-    test.fail(true, 'BUG-002: /account.html answers 200 with a copy of the page instead of a 301');
-
     const response = await politeGet(request, '/account.html', { maxRedirects: 0 });
     expect(response.status()).toBe(301);
     expect(new URL(response.headers()['location']).pathname).toBe('/account');

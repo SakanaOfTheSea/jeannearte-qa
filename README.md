@@ -72,13 +72,15 @@ The owner agreed to automated read-only visits. "Read-only" is enforced, not pro
 | Bug | Severity | Status |
 |---|---|---|
 | [BUG-001](docs/bug-reports/BUG-001-www-address-does-not-reach-the-site.md): `www.jeannearte.be` shows the host's default page over HTTP and has no valid certificate over HTTPS | Major | Open |
-| [BUG-002](docs/bug-reports/BUG-002-account-html-not-redirected.md): `/account.html` is the one old address that does not redirect | Minor | Open |
+| [BUG-002](docs/bug-reports/BUG-002-account-html-not-redirected.md): `/account.html` was the one old address that did not redirect | Minor | **Fixed** 2 Dec 2026 |
 | [BUG-003](docs/bug-reports/BUG-003-ended-promotion-still-advertised.md): a November offer is still advertised, and its button leads to the full price | Medium | Open |
 
 All three came from exploratory testing while the suite was being written, not from an
-automated check. The first two now have a test marked as an expected failure: the run
-stays green while the bug is open and turns red the day it is fixed, which is the cue to
-keep the test as a regression check.
+automated check. The first two got a test marked as an expected failure: the run stays
+green while the bug is open and turns red the day it is fixed, which is the cue to remove
+the marker and keep the test as a regression check. That is what happened to BUG-002: it
+was fixed on the site the day it was reported, and its test now passes without a marker.
+BUG-001 still has its marker.
 
 The first runs also showed two faults in the suite itself, both fixed:
 
