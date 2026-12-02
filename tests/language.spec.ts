@@ -57,9 +57,10 @@ test.describe('Languages', () => {
     { locale: 'de-DE', expected: 'fr', why: 'an unsupported language falls back to French' },
   ];
   for (const { locale, expected, why } of browserLanguages) {
-    test(`LANG-04 a first visit with a ${locale} browser starts in "${expected}" (${why})`, async ({ browser, blockedWrites }) => {
+    test(`LANG-04 a first visit with a ${locale} browser starts in "${expected}" (${why})`, async ({ browser, userAgent, viewport, blockedWrites }) => {
       // A fresh context, because the browser language is fixed when a context is created.
-      const context = await browser.newContext({ locale });
+      // It gets the same tagged user agent and the same write guard as every other test.
+      const context = await browser.newContext({ locale, userAgent, viewport, serviceWorkers: 'block' });
       await context.route('**/*', (route) => {
         const method = route.request().method();
         if (method === 'GET' || method === 'HEAD') return route.continue();
