@@ -6,7 +6,7 @@
 | Priority | High: it is live now, it concerns money, and the fix takes minutes |
 | Status | Open |
 | Found | 2 December 2026, exploratory reading of the blog while writing the link checks |
-| Environment | Production, any browser. French version of the blog |
+| Environment | Production, any browser (screenshots: Google Chrome 158). French version of the blog |
 | Type | Content defect |
 | Regression test | None automated: see "Why there is no automated test" |
 
@@ -43,10 +43,14 @@ The article reads as a current offer:
 
 ![The article, as shown on 2 December](screenshots/BUG-003-article-offer.png)
 
+*Google Chrome 158, the site's dark theme. The red frames and the address strip are annotations.*
+
 Its button opens the order page, where the same voucher is listed at 100 € and no
 promotion is shown:
 
 ![The order page on 2 December: full price](screenshots/BUG-003-order-page-full-price.png)
+
+*The same voucher, chosen in the list: 100 €, on the form and on the voucher preview.*
 
 The site's own promotion feed confirms that no promotion is running. The order page
 requests it on every load:

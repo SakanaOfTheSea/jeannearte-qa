@@ -6,7 +6,7 @@
 | Priority | Low |
 | Status | Open |
 | Found | 2 December 2026, while extending the redirect check `NAV-05` from two old addresses to all of them |
-| Environment | Production. Reproduced with curl 8 and Chromium 159 |
+| Environment | Production. curl 8.7, Google Chrome 158 |
 | Regression test | `NAV-12` in [`tests/navigation.spec.ts`](../../tests/navigation.spec.ts), marked as an expected failure until fixed |
 
 ## Summary
@@ -38,8 +38,9 @@ Every old `.html` address answers `301` with the clean address as its target.
 
 ![The client area served at /account.html](screenshots/BUG-002-account-html-served.png)
 
-*The sign-in page, as served at `https://jeannearte.be/account.html`. A browser screenshot
-does not show the status code; the table above is the evidence.*
+*The sign-in page as served at `https://jeannearte.be/account.html` (Google Chrome 158,
+the site's dark theme). The address strip above the screenshot is an annotation; a
+browser screenshot cannot show a status code, so the table above is the evidence.*
 
 ## Impact
 
